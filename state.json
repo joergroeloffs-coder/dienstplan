@@ -1,17 +1,4 @@
 {
-  "2026-W37": {
-    "category": "Freie Tage",
-    "date_from": "2026-09-04",
-    "date_to": "2026-09-11",
-    "farbe_schiff": null,
-    "file": "37KW2026 4. Änderung.pdf",
-    "mtime": "2026-09-10 04:52",
-    "nachbar_links": "SCHLESWIG - HOLSTEIN",
-    "rang": "NEO",
-    "revision": 4,
-    "sequence": 1,
-    "summary": "Freie Tage"
-  },
   "2026-W38": {
     "abfahrten_pro_tag": {
       "11.09.2026": "HW 3:04 / NW 9:31\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n10:40 Dagebüll-Wyk\n11:50 Wyk-Dagebüll\n13:00 Dagebüll-Wyk (direkt)\n15:15 Wittdün-Wyk\n16:30 Wyk-Dagebüll\n18:00 Dagebüll-Wyk",
