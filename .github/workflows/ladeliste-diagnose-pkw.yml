@@ -1,0 +1,33 @@
+name: Diagnose Ladeliste PKW
+on:
+  workflow_dispatch:
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Status und Fehler je Schiff abrufen
+        run: |
+          python3 - <<'PY'
+          import json, urllib.error, urllib.request
+
+          base = "https://dienstplan-ladelisten-sites.joerg-roeloffs.workers.dev"
+
+          req = urllib.request.Request(base + "/api/refresh", method="POST",
+              headers={"Origin": base})
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  print("refresh status:", r.status)
+          except urllib.error.HTTPError as e:
+              print("refresh fehlgeschlagen:", e.code, e.read().decode(errors="replace"))
+
+          req = urllib.request.Request(base + "/api/ladeliste")
+          with urllib.request.urlopen(req, timeout=60) as r:
+              data = json.load(r)
+
+          print("configured:", data.get("configured"))
+          print("top-level error:", data.get("error"))
+          for s in data.get("ships", []):
+              print(s.get("code"), s.get("name"), "status=", s.get("status"),
+                    "ok=", s.get("ok"), "error=", s.get("error"),
+                    "updatedAt=", s.get("updatedAt"), "attemptedAt=", s.get("attemptedAt"))
+          PY
