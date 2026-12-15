@@ -21,8 +21,12 @@ jobs:
               print("refresh fehlgeschlagen:", e.code, e.read().decode(errors="replace"))
 
           req = urllib.request.Request(base + "/api/ladeliste")
-          with urllib.request.urlopen(req, timeout=60) as r:
-              data = json.load(r)
+          try:
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  data = json.load(r)
+          except urllib.error.HTTPError as e:
+              print("ladeliste fehlgeschlagen:", e.code, e.read().decode(errors="replace"))
+              raise SystemExit(0)
 
           print("configured:", data.get("configured"))
           print("top-level error:", data.get("error"))
