@@ -227,17 +227,28 @@
     "vorgaenger_text": null
   },
   "2026-W52": {
+    "abfahrten_pro_tag": {
+      "18.12.2026": "HW 7:31 / NW 1:38 / HW 20:09 / NW 14:19\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)",
+      "19.12.2026": "HW 8:34 / NW 2:40 / HW 21:17 / NW 15:22\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n12:55 Wyk-Wittdün\n14:05 Wittdün-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün",
+      "20.12.2026": "HW 9:45 / NW 3:50 / HW 22:26 / NW 16:32\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk",
+      "21.12.2026": "HW 10:55 / NW 5:02 / HW 23:31 / NW 17:40\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk",
+      "22.12.2026": "NW 6:12 / HW 12:01 / NW 18:46\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll (vorl.)\n15:05 Dagebüll-Wyk",
+      "23.12.2026": "HW 0:32 / NW 7:17 / HW 13:03 / NW 19:46\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:30 Wyk-Dagebüll\n17:30 Dagebüll-Wyk",
+      "25.12.2026": "HW 2:18 / NW 9:10 / HW 14:53 / NW 21:29\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n12:55 Wyk-Wittdün\n14:05 Wittdün-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk"
+    },
     "besatzung_text": "NK Hellmann, Johann-Eck\nNEO Roeloffs, Jörg\nTLM Kohn, Marco\nGSM Bersuch, Sören\nNW Pfeifer, Sebastian\nNWB Matthiesen, Stephan\nNWB* Benmerad, Reda",
     "category": "SCHLESWIG - HOLSTEIN",
     "date_from": "2026-12-18",
     "date_to": "2026-12-23",
+    "fahrplan_dateien": "52. KW FAL.pdf",
+    "fahrplan_mtime": "2026-12-15 09:53",
     "farbe_schiff": null,
     "file": "52KW2026 4. Änderung.pdf",
     "mtime": "2026-12-10 16:53",
     "nachbar_links": "Freie Tage",
     "rang": "NEO",
     "revision": 4,
-    "sequence": 4,
+    "sequence": 5,
     "summary": "Dienst auf SCHLESWIG - HOLSTEIN",
     "vorgaenger_text": "NK Englmaier, Jan\nNEO Schäfer, Hagen\nTLM Erichsen, Torge\nTWO Wassmann, Simon\nNWB Porath, Ingo\nNWB Fabrizius, Philipp\nAz Döhmen, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad, Reda\n14.12.-16.12.2026\nNWB* Albrecht, Christian"
   },
@@ -272,16 +283,19 @@
     "vorgaenger_text": "NK Englmaier, Jan\nNEO Donau, Markus\nTLM Erichsen, Torge\nGSM Jähnig Martin\nNWB Hansen, Frithjof\nNWB Porath, Ingo\nNW* Spangenberg, Jan Tim"
   },
   "2027-W02": {
-    "category": null,
-    "date_from": null,
-    "date_to": null,
+    "besatzung_text": null,
+    "category": "Freie Tage",
+    "date_from": "2027-01-08",
+    "date_to": "2027-01-15",
     "farbe_schiff": null,
-    "file": null,
-    "mtime": null,
-    "nachbar_links": null,
-    "rang": null,
-    "sequence": 0,
-    "summary": null
+    "file": "02KW2027.pdf",
+    "mtime": "2026-12-15 06:04",
+    "nachbar_links": "SCHLESWIG - HOLSTEIN",
+    "rang": "NEO",
+    "revision": 0,
+    "sequence": 1,
+    "summary": "Freie Tage",
+    "vorgaenger_text": null
   },
   "2027-W03": {
     "category": null,

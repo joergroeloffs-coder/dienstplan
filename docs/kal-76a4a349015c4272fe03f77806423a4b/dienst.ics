@@ -327,14 +327,64 @@ SUMMARY:Dienst auf UTHLANDE
 DESCRIPTION:KW 48/2026\, Stand: 2026-11-19 14:11\, Datei: 48KW2026 4. Änderung.pdf\nFahrplan: 48. KW FAL.pdf\, 48. KW FAL 1. Aend. Di. 24.11.2026.pdf\, 48. KW FAL 2. Aend. Mi. 25.11.2026.pdf\, 48. KW FAL 3. Aend. Do. 26.11.2026.pdf\n\nAbfahrten:\nHW 3:17 / NW 10:10 / HW 15:51 / NW 22:27\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:50 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n20:40 Wyk-Wittdün\n\nBesatzung:\nNK Blank\, Marc\nNEO Roeloffs\, Jörg\nTLM Isermann\, Tobias\nGSM Peters\, Olaf\nNWB Allwörden\, André von\nNWB Petersen\, Ralf\nNWB* Moths\, Holger\nAz Skora\, Josse ab 24.11.\n\nVorwoche (steigt aus):\nNK Sander\, Maximilian\nNEO Hacht\, Ole von\nTLM Petersen\, Lukas\nGSM Romischke\, Willi\nNWB Bersuch\, Sören\nNWB Woydack\, Ole\nNWB* Müller\, Jan\nAz Skora\, Josse
 END:VEVENT
 BEGIN:VEVENT
-UID:dienstplan-2026-W52@wdr-besatzungsliste
-DTSTAMP:20261210T165300Z
-LAST-MODIFIED:20261210T165300Z
-SEQUENCE:4
+UID:dienstplan-2026-W52-20261218@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
 DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 7:31 / NW 1:38 / HW 20:09 / NW 14:19\n6:00 Wittdün-Wyk\n7:15 Wyk-Dagebüll\n8:25 Dagebüll-Wyk\n9:35 Wyk-Dagebüll\n11:00 Dagebüll-Wyk\n12:10 Wyk-Dagebüll\n14:05 Dagebüll-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n20:40 Wittdün-Wyk (vorl.)\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+END:VEVENT
+BEGIN:VEVENT
+UID:dienstplan-2026-W52-20261219@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 8:34 / NW 2:40 / HW 21:17 / NW 15:22\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n12:55 Wyk-Wittdün\n14:05 Wittdün-Wyk\n15:15 Wyk-Dagebüll\n16:30 Dagebüll-Wyk\n17:40 Wyk-Dagebüll\n18:45 Dagebüll-Wyk\n19:40 Wyk-Wittdün\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+END:VEVENT
+BEGIN:VEVENT
+UID:dienstplan-2026-W52-20261220@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 9:45 / NW 3:50 / HW 22:26 / NW 16:32\n7:10 Wittdün-Wyk\n8:20 Wyk-Dagebüll\n9:35 Dagebüll-Wyk\n10:35 Wyk-Wittdün\n12:05 Wittdün-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:00 Wyk-Wittdün\n17:25 Wittdün-Wyk\n18:40 Wyk-Dagebüll\n19:45 Dagebüll-Wyk\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+END:VEVENT
+BEGIN:VEVENT
+UID:dienstplan-2026-W52-20261221@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 10:55 / NW 5:02 / HW 23:31 / NW 17:40\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+END:VEVENT
+BEGIN:VEVENT
+UID:dienstplan-2026-W52-20261222@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nNW 6:12 / HW 12:01 / NW 18:46\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll (vorl.)\n15:05 Dagebüll-Wyk\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+END:VEVENT
+BEGIN:VEVENT
+UID:dienstplan-2026-W52-20261223@wdr-besatzungsliste
+DTSTAMP:20261215T095300Z
+LAST-MODIFIED:20261215T095300Z
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Dienst auf SCHLESWIG - HOLSTEIN
-DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
+DESCRIPTION:KW 52/2026\, Stand: 2026-12-10 16:53\, Datei: 52KW2026 4. Änderung.pdf\nFahrplan: 52. KW FAL.pdf\n\nAbfahrten:\nHW 0:32 / NW 7:17 / HW 13:03 / NW 19:46\n6:00 Wyk-Dagebüll\n7:15 Dagebüll-Wyk\n8:15 Wyk-Wittdün\n9:30 Wittdün-Wyk\n10:45 Wyk-Dagebüll\n12:00 Dagebüll-Wyk\n13:20 Wyk-Dagebüll\n15:05 Dagebüll-Wyk\n16:30 Wyk-Dagebüll\n17:30 Dagebüll-Wyk\n\nBesatzung:\nNK Hellmann\, Johann-Eck\nNEO Roeloffs\, Jörg\nTLM Kohn\, Marco\nGSM Bersuch\, Sören\nNW Pfeifer\, Sebastian\nNWB Matthiesen\, Stephan\nNWB* Benmerad\, Reda\n\nVorwoche (steigt aus):\nNK Englmaier\, Jan\nNEO Schäfer\, Hagen\nTLM Erichsen\, Torge\nTWO Wassmann\, Simon\nNWB Porath\, Ingo\nNWB Fabrizius\, Philipp\nAz Döhmen\, Simon\nvom 11.12.-13.12.2026\nvom 17.12.-18.12.2026\nNWB* Benmerad\, Reda\n14.12.-16.12.2026\nNWB* Albrecht\, Christian
 END:VEVENT
 BEGIN:VEVENT
 UID:dienstplan-2027-W01@wdr-besatzungsliste
