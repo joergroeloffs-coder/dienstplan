@@ -109,8 +109,12 @@ def main():
         # Tide (Hoch-/Niedrigwasser) steht einmal pro Kalendertag im PDF und
         # gilt fuer alle Schiffe/Routen dieses Tages gleich - deshalb separat
         # pro Datum statt an jedem einzelnen Abfahrts-Eintrag gespeichert.
-        if a.get("tide") and iso_datum not in tiden:
-            tiden[iso_datum] = a["tide"]
+        # Ueberlappen sich zwei Wochen-PDFs an einem Tag, gewinnt die Zeile mit
+        # den meisten Tiden (die erste gefundene kann unvollstaendig sein).
+        if a.get("tide"):
+            alt = tiden.get(iso_datum)
+            if alt is None or a["tide"].count("/") > alt.count("/"):
+                tiden[iso_datum] = a["tide"]
     for eintraege in schiffe.values():
         eintraege.sort(key=lambda e: (e["datum"], e["zeit"]))
 
