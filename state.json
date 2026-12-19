@@ -1,17 +1,4 @@
 {
-  "2026-W39": {
-    "category": "Freie Tage",
-    "date_from": "2026-09-18",
-    "date_to": "2026-09-25",
-    "farbe_schiff": null,
-    "file": "39KW2026 3. Änderung.pdf",
-    "mtime": "2026-09-20 17:30",
-    "nachbar_links": "URLAUB",
-    "rang": "NEO",
-    "revision": 3,
-    "sequence": 2,
-    "summary": "Freie Tage"
-  },
   "2026-W40": {
     "besatzung_text": null,
     "category": "Freie Tage",
