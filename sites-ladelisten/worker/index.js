@@ -28,11 +28,13 @@ const HTML=String.raw`<!doctype html><html lang="de"><head><meta charset="utf-8"
 .route-row .route{font-size:17px;font-weight:700}
 .pegel{font-size:12px;color:rgba(25,49,60,.62);margin-top:4px}
 .departure.past{opacity:.6}
-.ladung{margin-top:10px;border-top:1px solid rgba(0,0,0,.1);padding-top:8px}
-.ladung>summary{cursor:pointer;font-size:13px;font-weight:700;color:#0a7a68;list-style:none;min-height:34px;display:flex;align-items:center;gap:6px}
+.ladung{margin-top:12px}
+.ladung>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;background:rgba(255,255,255,.75);border:1px solid rgba(10,122,104,.4);border-radius:9px;font-size:14px;font-weight:700;color:#0a5f55;list-style:none;-webkit-tap-highlight-color:transparent}
 .ladung>summary::-webkit-details-marker{display:none}
-.ladung>summary::before{content:'▸';font-size:12px}
-.ladung[open]>summary::before{content:'▾'}
+.ladung>summary::after{content:'';flex-shrink:0;width:11px;height:11px;margin:-5px 4px 0 auto;border-right:3px solid #0a7a68;border-bottom:3px solid #0a7a68;transform:rotate(45deg);transition:transform .15s}
+.ladung[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.ladung>summary:hover{background:#fff}
+.ladung-body{margin-top:2px}
 .ladung .stand{font-size:11px;color:rgba(25,49,60,.6);margin-top:6px}
 .route-row .tide{font-size:12px;color:rgba(25,49,60,.62);white-space:nowrap;margin-left:auto}
 .route .arrow{color:#0a7a68;font-weight:400}
