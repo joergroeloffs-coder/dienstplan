@@ -1,0 +1,35 @@
+name: Pegel pruefen (Hilfswerkzeug)
+
+# Nur von Hand startbar. Aendert nichts im Repository. Holt die
+# passwortgeschuetzte Pegel-Seite und gibt im Log NUR Statuscode,
+# Kopfzeile und die Zeilen der Station "Wyk" aus (das Log ist oeffentlich).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pegel-Seite pruefen
+        env:
+          WDR_USER: ${{ secrets.WDR_USER }}
+          WDR_PASS: ${{ secrets.WDR_PASS }}
+        run: |
+          curl -sS -m 30 -u "$WDR_USER:$WDR_PASS" -D /tmp/h.txt -o /tmp/p.htm \
+            "https://faehre2.de/fileadmin/wdr/pegel/VisiTab2.htm" -w "HTTP %{http_code} %{size_download} Bytes\n"
+          grep -i -E '^(content-type|last-modified)' /tmp/h.txt || true
+          python3 - <<'PY'
+          import re
+          raw = open('/tmp/p.htm','rb').read()
+          for enc in ('utf-8','cp1252'):
+              try: html = raw.decode(enc); print('Zeichensatz', enc); break
+              except UnicodeDecodeError: pass
+          rows = re.findall(r'<tr\b[\s\S]*?</tr>', html, re.I)
+          print('Zeilen gesamt:', len(rows))
+          for r in rows[:2]: print('KOPF:', r[:700].replace('\n',' '))
+          for r in rows:
+              if re.search(r'Wyk', r, re.I): print('WYK:', r[:700].replace('\n',' '))
+          PY
