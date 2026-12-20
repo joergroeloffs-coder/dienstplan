@@ -151,6 +151,57 @@ function dueForWrite(previous,attemptedAt){
   const elapsed=Date.parse(attemptedAt)-Date.parse(previous.attemptedAt);
   return !Number.isFinite(elapsed)||elapsed>=WRITE_THROTTLE_MS;
 }
+// ---- Pegel Wyk Föhr (VisiTab2.htm) ----
+// Quelle liefert Zeilen: Datum/Zeit | Station | Zeit | Wert (cm) | Tdz. | Akt.
+// Zeilen mit "ALT" in "Akt." werden ignoriert; von allen Zeilen "Wyk Föhr"
+// zaehlt die mit der neuesten Messzeit. Wert mit Komma als Dezimaltrenner.
+const PEGEL_URL="https://faehre2.de/fileadmin/wdr/pegel/VisiTab2.htm";
+const PEGEL_STATION="Wyk Föhr";
+const PEGEL_MAX_AGE_MS=30*60*1000;
+const PEGEL_CACHE_MS=60*1000;
+function berlinToMs(y,mo,d,h,mi){
+  // Berliner Ortszeit -> UTC-Millisekunden (Sommer-/Winterzeit ueber Intl).
+  const asUtc=Date.UTC(y,mo-1,d,h,mi);
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Berlin",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(asUtc)).map(x=>[x.type,x.value]));
+  return asUtc-(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)-asUtc);
+}
+export function parsePegel(html){
+  let best=null;
+  for(const row of html.match(/<TR\b[\s\S]*?<\/TR>/gi)||[]){
+    const c=cells(row);
+    if(c.length<6||c[1]!==PEGEL_STATION||/ALT/i.test(c[5]))continue;
+    const m=/^(\d{2})\.(\d{2})\.(\d{2})\s+(\d{1,2}):(\d{2})$/.exec(c[0]);
+    const cm=/^\d+(?:,\d+)?$/.test(c[3])?Number(c[3].replace(",",".")):null;
+    if(!m||cm===null)continue;
+    const messMs=berlinToMs(2000+ +m[3],+m[2],+m[1],+m[4],+m[5]);
+    if(!best||messMs>best.messMs)best={messMs,cm,zeit:m[4].padStart(2,"0")+":"+m[5]};
+  }
+  return best;
+}
+export function pegelAnzeige(p,now=Date.now()){
+  const nein={verfuegbar:false,anzeige:"Pegel nicht verfügbar"};
+  if(!p)return nein;
+  const age=now-p.messMs;
+  if(!Number.isFinite(age)||age>PEGEL_MAX_AGE_MS||age<-5*60*1000)return nein;
+  const m=(Math.round(p.cm)/100).toFixed(2).replace(".",",");
+  return {verfuegbar:true,wertM:Math.round(p.cm)/100,zeit:p.zeit,messZeit:new Date(p.messMs).toISOString(),anzeige:"Pegel Föhr "+m+" m, "+p.zeit};
+}
+let pegelCache={at:0,p:null};
+export async function pegelHolen(env,now=Date.now()){
+  if(now-pegelCache.at>=PEGEL_CACHE_MS){
+    let p=null;
+    try{
+      if(!env.WDR_USER||!env.WDR_PASS)throw Error("Zugangsdaten fehlen");
+      const r=await fetch(PEGEL_URL+"?t="+now,{headers:{Authorization:"Basic "+btoa(env.WDR_USER+":"+env.WDR_PASS),"Cache-Control":"no-cache"},signal:AbortSignal.timeout(8000),redirect:"manual"});
+      if(!r.ok)throw Error("HTTP "+r.status);
+      const charset=/charset=([^; ]+)/i.exec(r.headers.get("content-type")||"")?.[1]||"windows-1252";
+      p=parsePegel(new TextDecoder(charset).decode(await r.arrayBuffer()));
+    }catch{p=null}
+    // Fehlgeschlagener Abruf -> kein Altwert, sondern "nicht verfuegbar".
+    pegelCache={at:now,p};
+  }
+  return pegelAnzeige(pegelCache.p,now);
+}
 export async function refresh(env){
   const attemptedAt=new Date().toISOString(), datum=dateBerlin();
   if(!env.WDR_USER||!env.WDR_PASS)throw Error("Zugangsdaten fehlen");
@@ -199,6 +250,6 @@ export default{
       try{await refresh(env)}catch{return Response.json({error:"Zugangsdaten oder Speicher fehlen"},{status:503,headers})}
     }else if(u.pathname!=="/api/ladeliste"||request.method!=="GET")return new Response("Not found",{status:404,headers});
     const ships=await Promise.all(SHIPS.map(async([code,name])=>shipStatus(await env.LADELISTE.get("ship:"+code,"json")||{code,name,abfahrten:[],updatedAt:null})));
-    return Response.json({ships,abfahrten:ships.flatMap(s=>s.abfahrten).sort((a,b)=>a.abfahrt.localeCompare(b.abfahrt)||a.schiff.localeCompare(b.schiff)),checkedAt:new Date().toISOString(),datum:dateBerlin(),interval:120},{headers});
+    return Response.json({ships,abfahrten:ships.flatMap(s=>s.abfahrten).sort((a,b)=>a.abfahrt.localeCompare(b.abfahrt)||a.schiff.localeCompare(b.schiff)),pegel:await pegelHolen(env),checkedAt:new Date().toISOString(),datum:dateBerlin(),interval:120},{headers});
   }
 };

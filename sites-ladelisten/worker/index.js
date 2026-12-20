@@ -26,6 +26,7 @@ const HTML=String.raw`<!doctype html><html lang="de"><head><meta charset="utf-8"
 .route-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .route-row .time{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .route-row .route{font-size:17px;font-weight:700}
+.pegel{font-size:12px;color:rgba(25,49,60,.62);margin-top:4px}
 .route-row .tide{font-size:12px;color:rgba(25,49,60,.62);white-space:nowrap;margin-left:auto}
 .route .arrow{color:#0a7a68;font-weight:400}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -69,7 +70,7 @@ const rows=shipFiltered.filter(r=>selectedHarbor==='Alle'||r.von===selectedHarbo
 for(const f of rows){
   const n=el('article','departure');n.dataset.time=f.abfahrt;n.style.setProperty('--ship',shipBg[names.indexOf(f.schiff)]||'#eee');
   n.append(el('div','ship-label',f.schiff));
-  const rr=el('div','route-row');rr.append(el('div','time',f.abfahrt));const route=el('div','route');route.append(f.von+' ',el('span','arrow','→'),' '+f.nach);rr.append(route);if(f.tide)rr.append(el('div','tide',tideText(f.tide)));n.append(rr);
+  const rr=el('div','route-row');rr.append(el('div','time',f.abfahrt));const route=el('div','route');route.append(f.von+' ',el('span','arrow','→'),' '+f.nach);rr.append(route);if(f.tide)rr.append(el('div','tide',tideText(f.tide)));n.append(rr);n.append(el('div','pegel',data?.pegel?.anzeige||'Pegel nicht verfügbar'));
   const sonder=(f.sonderfahrzeuge||[]);
   const kategorien=f.kategorien||{};
   const stats=el('div','stats');
