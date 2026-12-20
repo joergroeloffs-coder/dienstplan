@@ -5,6 +5,9 @@ name: Pegel pruefen (Hilfswerkzeug)
 # Kopfzeile und die Zeilen der Station "Wyk" aus (das Log ist oeffentlich).
 on:
   workflow_dispatch: {}
+  push:
+    branches: [claude/pegel-wyk-foehr]
+    paths: ['.github/workflows/dump-pegel.yml']
 
 permissions:
   contents: read
