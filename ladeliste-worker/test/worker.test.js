@@ -94,3 +94,36 @@ test('Fresh retrieval cannot hide old source',()=>{const s={updatedAt:new Date()
 test('Missing timestamps and date rollover fail closed',()=>{assert.equal(shipStatus({}).status,'fehlt');assert.equal(shipStatus({updatedAt:'invalid',datum:date}).status,'veraltet');assert.equal(shipStatus({updatedAt:new Date().toISOString(),datum:'2000-01-01'}).status,'veraltet')});
 test('API rejects unauthenticated requests',async()=>{assert.equal((await worker.fetch(new Request('https://test/api/ladeliste'),{})).status,401)});
 test('Partial source failure preserves that ship and updates other ships',async()=>{const original=globalThis.fetch;const db=new Map([['ship:NA',{code:'NA',name:'Norderaue',updatedAt:'2000-01-01',abfahrten:[block],datum:date}]]);globalThis.fetch=async(url)=>String(url).includes('github')?Response.json(schedule):String(url).includes('/NA-PKW.html')?new Response('',{status:500}):new Response('Fahrt: DAGEBÜLL-AMRUM<BR>Abfahrzeit: 10:00');try{await refresh({WDR_USER:'fixture',WDR_PASS:'fixture',LADELISTE:{get:async k=>db.get(k),put:async(k,v)=>db.set(k,JSON.parse(v))}});assert.equal(db.get('ship:NA').updatedAt,'2000-01-01');assert.equal(db.get('ship:NA').ok,false);assert.equal(db.get('ship:UTHLANDE').ok,true)}finally{globalThis.fetch=original}});
+
+// ---- Pegel Wyk Föhr ----
+const pegelRow=(dt,st,zeit,wert,akt='&nbsp;')=>`<TR><TD WIDTH="24%"><FONT SIZE=2><B>${dt}</B></FONT></TD><TD><FONT><B>${st}</B></FONT></TD><TD ALIGN=RIGHT><FONT><B>${zeit}</B></FONT></TD><TD ALIGN=RIGHT><FONT SIZE=4><B>${wert}</B></FONT></TD><TD><FONT><B>&#x21D1;</B></FONT></TD><TD ALIGN=CENTER><FONT><B>${akt}</B></FONT></TD></TR>`;
+const pegelHtml=rows=>`<HTML><BODY><TABLE><TR><TD><B>Datum / Zeit</B></TD><TD><B>Station-Name</B></TD><TD><B>Zeit</B></TD><TD><B>Wert</B></TD><TD><B>Tdz.</B></TD><TD><B>Akt.</B></TD></TR>${rows.join('')}</TABLE></BODY></HTML>`;
+test('Pegel: neueste Zeile "Wyk Föhr" gewinnt, ALT und andere Stationen werden ignoriert',async()=>{
+  const {parsePegel,pegelAnzeige}=await import('../src/worker.js');
+  const p=parsePegel(pegelHtml([
+    pegelRow('20.12.26 07:39','Wyk Föhr','7:39','621,3'),
+    pegelRow('20.12.26 07:40','Wyk Föhr','7:40','621'),
+    pegelRow('20.12.26 07:50','Wyk Föhr','7:50','999','ALT'),
+    pegelRow('20.12.26 07:55','Schlüttsiel','7:55','651'),
+  ]));
+  assert.equal(p.zeit,'07:40');assert.equal(p.cm,621);
+  assert.equal(pegelAnzeige(p,p.messMs+60000).anzeige,'Pegel Föhr 6,21 m, 07:40');
+});
+test('Pegel: Komma-Wert wird gerundet, nur eine Zeile ohne Treffer ergibt null',async()=>{
+  const {parsePegel,pegelAnzeige}=await import('../src/worker.js');
+  const p=parsePegel(pegelHtml([pegelRow('20.12.26 07:54','Wyk Föhr','7:54','629,2')]));
+  assert.equal(pegelAnzeige(p,p.messMs).anzeige,'Pegel Föhr 6,29 m, 07:54');
+  assert.equal(parsePegel(pegelHtml([pegelRow('20.12.26 07:54','Hörnum','7:54','500')])),null);
+});
+test('Pegel: Messung aelter als 30 Minuten oder fehlend -> nicht verfuegbar',async()=>{
+  const {parsePegel,pegelAnzeige}=await import('../src/worker.js');
+  const p=parsePegel(pegelHtml([pegelRow('20.12.26 07:40','Wyk Föhr','7:40','621')]));
+  assert.equal(pegelAnzeige(p,p.messMs+29*60000).verfuegbar,true);
+  assert.equal(pegelAnzeige(p,p.messMs+31*60000).anzeige,'Pegel nicht verfügbar');
+  assert.equal(pegelAnzeige(null).anzeige,'Pegel nicht verfügbar');
+});
+test('Pegel: Sommerzeit wird korrekt in UTC umgerechnet',async()=>{
+  const {parsePegel}=await import('../src/worker.js');
+  assert.equal(new Date(parsePegel(pegelHtml([pegelRow('20.12.26 07:40','Wyk Föhr','7:40','621')])).messMs).toISOString(),'2026-12-20T06:40:00.000Z');
+  assert.equal(new Date(parsePegel(pegelHtml([pegelRow('20.07.26 07:40','Wyk Föhr','7:40','621')])).messMs).toISOString(),'2026-07-20T05:40:00.000Z');
+});

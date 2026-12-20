@@ -1,0 +1,18 @@
+name: Pegel Realtest (temporaer)
+on:
+  push:
+    branches: [claude/pegel-anzeige]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - env:
+          WDR_USER: ${{ secrets.WDR_USER }}
+          WDR_PASS: ${{ secrets.WDR_PASS }}
+        run: node probe/pegel_real.mjs
