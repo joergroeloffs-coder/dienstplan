@@ -1,0 +1,24 @@
+name: Pegel Probe (temporaer)
+on:
+  push:
+    branches: [claude/pegel-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          WDR_USER: ${{ secrets.WDR_USER }}
+          WDR_PASS: ${{ secrets.WDR_PASS }}
+        run: python probe/pegel_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pegel-raw
+          path: pegel_raw.htm
+          retention-days: 1
