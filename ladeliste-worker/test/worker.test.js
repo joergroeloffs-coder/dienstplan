@@ -127,3 +127,19 @@ test('Pegel: Sommerzeit wird korrekt in UTC umgerechnet',async()=>{
   assert.equal(new Date(parsePegel(pegelHtml([pegelRow('20.12.26 07:40','Wyk Föhr','7:40','621')])).messMs).toISOString(),'2026-12-20T06:40:00.000Z');
   assert.equal(new Date(parsePegel(pegelHtml([pegelRow('20.07.26 07:40','Wyk Föhr','7:40','621')])).messMs).toISOString(),'2026-07-20T05:40:00.000Z');
 });
+
+// ---- Ladung abgefahrener Etappen bleibt fuer den Tag ----
+test('Ladung bewahren: abgefahrene Etappe behaelt Ladung, kuenftige nicht, anderer Tag nicht',async()=>{
+  const {ladungBewahren,hatLadung}=await import('../src/worker.js');
+  const mitLadung={schiff:'Uthlande',abfahrt:'07:00',von:'FÖHR',nach:'DAGEBÜLL',kategorien:{PKW:5},lademeter:22.3,sonderfahrzeuge:[],checkedIn:{PKW:4}};
+  const leer=a=>({schiff:'Uthlande',abfahrt:a,von:'FÖHR',nach:'DAGEBÜLL',kategorien:{},lademeter:null,sonderfahrzeuge:[],checkedIn:{},hinweis:'Noch keine eigene Buchung zu dieser Etappe'});
+  const vorher={datum:'2026-12-20',abfahrten:[mitLadung,{...mitLadung,abfahrt:'23:50'}]};
+  const jetzt=Date.parse('2026-12-20T10:00:00Z'); // 11:00 Berlin
+  const r=ladungBewahren([leer('07:00'),leer('23:50')],vorher,'2026-12-20',jetzt);
+  assert.equal(r[0].lademeter,22.3);assert.equal(r[0].abgefahren,true);assert.equal(r[0].hinweis,undefined);assert.equal(r[0].checkedIn.PKW,4);
+  assert.equal(hatLadung(r[1]),false); // 23:50 noch nicht abgefahren -> nicht uebernehmen
+  const r2=ladungBewahren([leer('07:00')],{...vorher,datum:'2026-12-19'},'2026-12-20',jetzt);
+  assert.equal(hatLadung(r2[0]),false); // neuer Tag beginnt leer
+  const r3=ladungBewahren([],vorher,'2026-12-20',jetzt); // Etappe ganz aus der Quelle verschwunden
+  assert.equal(r3.length,1);assert.equal(r3[0].abfahrt,'07:00');
+});

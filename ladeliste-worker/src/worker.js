@@ -202,6 +202,25 @@ export async function pegelHolen(env,now=Date.now()){
   }
   return pegelAnzeige(pegelCache.p,now);
 }
+// Die Quelle laesst die Ladung einer Etappe nach der Abfahrt teilweise
+// wieder verschwinden. Damit sie fuer den Tag sichtbar bleibt, wird die
+// zuletzt gesehene Ladung einer bereits abgefahrenen Etappe aus dem
+// vorigen Abruf desselben Tages uebernommen. Nach Mitternacht (anderes
+// Datum) beginnt der Tag leer.
+const legKey=r=>r.abfahrt+"|"+r.von+"|"+r.nach;
+export const hatLadung=r=>Object.keys(r.kategorien||{}).length>0||(r.lademeter||0)>0||(r.sonderfahrzeuge||[]).length>0;
+const nowMinutesBerlin=(now=Date.now())=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",hourCycle:"h23",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));return Number(p.hour)*60+Number(p.minute)};
+export function ladungBewahren(neu,vorher,datum,now=Date.now()){
+  if(!vorher||vorher.datum!==datum||!Array.isArray(vorher.abfahrten))return neu;
+  const jetzt=nowMinutesBerlin(now),out=[...neu],keys=new Map(neu.map((r,i)=>[legKey(r),i]));
+  for(const alt of vorher.abfahrten){
+    if(!hatLadung(alt)||minutes(alt.abfahrt)>jetzt)continue;
+    const i=keys.get(legKey(alt));
+    if(i===undefined){keys.set(legKey(alt),out.length);out.push({...alt,abgefahren:true});}
+    else if(!hatLadung(out[i])){out[i]={...out[i],kategorien:alt.kategorien,lademeter:alt.lademeter,sonderfahrzeuge:alt.sonderfahrzeuge,checkedIn:alt.checkedIn,zuladungNaechsteEtappe:alt.zuladungNaechsteEtappe??out[i].zuladungNaechsteEtappe,zuladungAndereRichtung:alt.zuladungAndereRichtung??out[i].zuladungAndereRichtung,hinweis:undefined,abgefahren:true};}
+  }
+  return out.sort((a,b)=>a.abfahrt.localeCompare(b.abfahrt)||String(a.von).localeCompare(String(b.von)));
+}
 export async function refresh(env){
   const attemptedAt=new Date().toISOString(), datum=dateBerlin();
   if(!env.WDR_USER||!env.WDR_PASS)throw Error("Zugangsdaten fehlen");
@@ -221,7 +240,7 @@ export async function refresh(env){
       if(dateBerlin()!==datum)throw Error("DATE");
       const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(html)))).map(n=>n.toString(16).padStart(2,"0")).join("");
       const changed=previous?.digest!==digest;
-      const result={code,name,datum,updatedAt:new Date().toISOString(),attemptedAt,ok:true,sourceModified:r.headers.get("last-modified"),sourceUnchangedSince:changed?attemptedAt:previous?.sourceUnchangedSince,digest,fahrplanStand:schedule.generated_at||null,fahrplanOk:!!schedule.schiffe?.[CATEGORIES[name]]?.some(e=>e.datum===datum),abfahrten:departures(blocks,schedule,name,datum)};
+      const result={code,name,datum,updatedAt:new Date().toISOString(),attemptedAt,ok:true,sourceModified:r.headers.get("last-modified"),sourceUnchangedSince:changed?attemptedAt:previous?.sourceUnchangedSince,digest,fahrplanStand:schedule.generated_at||null,fahrplanOk:!!schedule.schiffe?.[CATEGORIES[name]]?.some(e=>e.datum===datum),abfahrten:ladungBewahren(departures(blocks,schedule,name,datum),previous,datum)};
       // Abruf laeuft nur noch auf Anforderung (Button/erster Seitenaufruf),
       // kein Hintergrund-Cron mehr - die Drosselung schuetzt lediglich vor
       // mehrfachen Schreibvorgaengen bei schnell aufeinanderfolgenden Klicks.
