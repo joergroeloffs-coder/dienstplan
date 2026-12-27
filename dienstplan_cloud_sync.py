@@ -37,6 +37,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import date, datetime, timedelta
 from html import unescape
 from io import BytesIO
@@ -275,7 +276,7 @@ def fetch_index(session):
     Rueckgabe: {(jahr, kw): (revision, href, dateiname, mtime)}
     mit jeweils der hoechsten gefundenen Revision.
     """
-    resp = session.get(INDEX_URL, timeout=30)
+    resp = get_with_retry(session, INDEX_URL, timeout=30)
     if resp.status_code == 401:
         sys.exit("HTTP 401: WDR_USER / WDR_PASS falsch oder abgelaufen.")
     if resp.status_code == 403:
@@ -308,6 +309,27 @@ def fetch_index(session):
     return best
 
 
+def get_with_retry(session, url, *, timeout, attempts=3, backoff_seconds=10):
+    """
+    GET mit Wiederholung bei Verbindungsfehlern/Timeouts. faehre2.de ist
+    gelegentlich kurzzeitig nicht erreichbar (Connect-Timeout) - das ist kein
+    Fehler in unserem Code, sondern eine voruebergehende Stoerung auf der
+    Gegenseite, die beim naechsten Versuch meist schon wieder behoben ist.
+    """
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return session.get(url, timeout=timeout)
+        except (requests.exceptions.ConnectTimeout, requests.exceptions.ConnectionError) as exc:
+            last_error = exc
+            if attempt < attempts:
+                wait = backoff_seconds * attempt
+                print(f"  Verbindung zu {url} fehlgeschlagen (Versuch {attempt}/{attempts}): {exc}")
+                print(f"  Warte {wait}s und versuche es erneut...")
+                time.sleep(wait)
+    raise last_error
+
+
 def fetch_fahrplan_index(session):
     """
     Liest das Verzeichnislisting der Fahrplan-PDFs.
@@ -319,7 +341,7 @@ def fetch_fahrplan_index(session):
     Auswahl der richtigen Datei erfolgt in find_fahrplan_eintrag() ueber die
     Naehe des Aenderungsdatums zur gesuchten Kalenderwoche.
     """
-    resp = session.get(FAHRPLAN_INDEX_URL, timeout=30)
+    resp = get_with_retry(session, FAHRPLAN_INDEX_URL, timeout=30)
     if resp.status_code == 401:
         sys.exit("HTTP 401: WDR_USER / WDR_PASS falsch oder abgelaufen (Fahrplan).")
     if resp.status_code == 403:
@@ -389,7 +411,7 @@ def lade_fahrplan_woche(session, entries, jahr, kw, cache):
     for e in kandidaten:
         _, mtime, href, name = e
         if href not in cache:
-            resp = session.get(f"{FAHRPLAN_BASE_URL}/{href}", timeout=30)
+            resp = get_with_retry(session, f"{FAHRPLAN_BASE_URL}/{href}", timeout=30)
             resp.raise_for_status()
             if not resp.content.startswith(b"%PDF"):
                 raise ValueError(f"Fahrplan {name}: keine PDF-Datei")
@@ -1110,7 +1132,7 @@ def main():
             print(f"KW {iso_week}/{iso_year}: unveraendert ({prev['summary']})")
             continue
 
-        resp = session.get(f"{BASE_URL}/{href}", timeout=30)
+        resp = get_with_retry(session, f"{BASE_URL}/{href}", timeout=30)
         if resp.status_code != 200 or resp.content[:4] != b"%PDF":
             print(f"  Warnung: {filename} -> HTTP {resp.status_code}, uebersprungen")
             continue

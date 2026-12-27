@@ -75,7 +75,7 @@ def main():
             continue
         _, mtime, href, filename = gefunden
 
-        resp = session.get(f"{ds.FAHRPLAN_BASE_URL}/{href}", timeout=30)
+        resp = ds.get_with_retry(session, f"{ds.FAHRPLAN_BASE_URL}/{href}", timeout=30)
         if resp.status_code != 200 or resp.content[:4] != b"%PDF":
             print(f"KW {kw}/{jahr}: Download fehlgeschlagen (HTTP {resp.status_code})")
             continue

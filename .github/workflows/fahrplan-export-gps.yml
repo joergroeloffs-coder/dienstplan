@@ -2,8 +2,8 @@ name: Fahrplan-Export fuer GPS-Ansageautomatik
 
 on:
   schedule:
-    # Stuendlich zur Minute 20 - deckt sich mit den anderen Fahrplan-Jobs.
-    - cron: "20 * * * *"
+    # Taeglich um 03:20 UTC.
+    - cron: "20 3 * * *"
 
   workflow_dispatch: {}
 
