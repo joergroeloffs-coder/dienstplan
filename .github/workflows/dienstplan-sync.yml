@@ -55,8 +55,3 @@ jobs:
           # Falls zwischenzeitlich anderweitig gepusht wurde.
           git pull --rebase --autostash
           git push
-      - name: Push to Google Calendar
-        env:
-          GOOGLE_SA_KEY_B64: ${{ secrets.GOOGLE_SA_KEY_B64 }}
-          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
-        run: python google_calendar_push.py
